@@ -1119,7 +1119,7 @@ html[data-palette="classic"]{
 #auth-screen{
   background:
     linear-gradient(90deg, rgba(3,8,6,.08) 0%, rgba(3,8,6,.12) 42%, rgba(5,8,7,.78) 72%, rgba(5,8,7,.92) 100%),
-    url("./src/assets/Loginpagebg.png") center / cover no-repeat;
+    url("Loginpagebg.png?v=3") center / cover no-repeat;
 }
 .auth-nav{
   top:24px;
@@ -1261,7 +1261,7 @@ html[data-palette="classic"]{
   #auth-screen{
     background:
       linear-gradient(rgba(5,8,7,.76),rgba(5,8,7,.92)),
-      url("./src/assets/Loginpagebg.png") center / cover no-repeat;
+      url("Loginpagebg.png?v=3") center / cover no-repeat;
   }
   .auth-nav{height:54px;}
   .auth-nav-links button:not(.auth-nav-download),.auth-nav-links a{display:none;}
