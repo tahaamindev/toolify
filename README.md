@@ -36,27 +36,28 @@ The goal of Toolify is simple: make digital tools easier to discover and access 
 
 ## 💻 Getting Started
 
-To run the project locally:
+The app is built with React + Vite. The original UI markup, CSS, data layer
+(IndexedDB + Supabase) and feature modules are preserved exactly; React owns
+the shell components and Vite handles the production build.
 
-1. Clone the repository:
+```bash
+npm install
+npm run dev      # local dev server
+npm run build    # production build into dist/
+npm run preview  # preview the production build
+npm test         # structural + backup compatibility tests
+```
 
-   ```bash
-   git clone YOUR_REPOSITORY_URL
-   ```
-
-2. Navigate to the project directory:
-
-   ```bash
-   cd toolify
-   ```
-
-3. Open the project using your preferred development environment.
-
-*Add framework-specific installation and run commands if applicable.*
+Deploy the contents of `dist/` to GitHub Pages (or any static host). The Vite
+base is relative (`./`), so subfolder hosting works without changes.
 
 ## 📁 Project Structure
 
-*Update this section according to your actual project structure.*
+- `index.html` — Vite entry, boot scripts, and the classic feature scripts in original order
+- `src/` — React shell components (one per original top-level UI region)
+- `public/js/` — original feature modules (auth, db, tools, books, clock, T Music, …)
+- `styles.css`, `responsive.css`, `tmusic.css` — unchanged visual system
+- `tests/` — structural parity and backup compatibility checks
 
 ## 🤝 Contributing
 

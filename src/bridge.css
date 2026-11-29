@@ -1,0 +1,3 @@
+/* Let React's mount point disappear from layout so the original CSS sees the
+   same DOM structure it had before the migration. */
+#root { display: contents; }

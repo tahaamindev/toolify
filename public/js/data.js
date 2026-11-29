@@ -207,10 +207,14 @@ async function resetApp(){
     await DB.clearCloudStorage();
   }catch(e){ toast('Reset encountered a storage error', 'error'); }
   try{
-    localStorage.removeItem(musicStorageKey('youtube-api-key'));
-    localStorage.removeItem(musicStorageKey('snapshots'));
-    ['echovault-organized-v2','tmusic-auto-backup-v1','tmusic-key','tmusic-theme','tmusic-custom-accent','tmusic-tone-profile']
-      .forEach(key=>localStorage.removeItem(key));
+    /* `musicStorageKey` was never defined; clear the concrete keys instead so
+       the T Music cleanup is not skipped by a ReferenceError. */
+    [
+      'toolify-music-youtube-api-key','toolify-music-snapshots',
+      'music-youtube-api-key','music-snapshots',
+      'echovault-organized-v2','tmusic-auto-backup-v1','tmusic-key',
+      'tmusic-theme','tmusic-custom-accent','tmusic-tone-profile'
+    ].forEach(key=>localStorage.removeItem(key));
   }catch(error){
     console.error('Could not clear local music data during reset:',error);
     toast('Music player backup data could not be cleared.', 'error');
